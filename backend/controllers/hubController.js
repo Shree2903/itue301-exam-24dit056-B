@@ -1,11 +1,31 @@
 
 const Hub = require("../models/Hub");
+const NodeCache = require("node-cache");
+
+const cache = new NodeCache({ stdTTL: 60 });
 
 async function getHubs(req, res, next) {
   try {
-    const hubs = await Hub.find().sort({ name: 1 });
+    const cacheKey = "hubs:all";
+    const cachedHubs = cache.get(cacheKey);
 
-    res.status(200).json({
+    if (cachedHubs) {
+      res.set("X-Cache", "HIT");
+
+      return res.status(200).json({
+        success: true,
+        count: cachedHubs.length,
+        hubs: cachedHubs
+      });
+    }
+
+    const hubs = await Hub.find();
+
+    cache.set(cacheKey, hubs);
+
+    res.set("X-Cache", "MISS");
+
+    return res.status(200).json({
       success: true,
       count: hubs.length,
       hubs
@@ -27,11 +47,14 @@ async function toggleHubStatus(req, res, next) {
     }
 
     hub.isOperational = !hub.isOperational;
+
     await hub.save();
 
-    res.status(200).json({
+    cache.del("hubs:all");
+
+    return res.status(200).json({
       success: true,
-      message: "Hub operational status updated",
+      message: "Hub status updated successfully",
       hub
     });
   } catch (error) {
@@ -39,4 +62,7 @@ async function toggleHubStatus(req, res, next) {
   }
 }
 
-module.exports = { getHubs, toggleHubStatus };
+module.exports = {
+  getHubs,
+  toggleHubStatus
+};

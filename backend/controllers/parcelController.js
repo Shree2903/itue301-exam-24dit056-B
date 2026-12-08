@@ -2,6 +2,8 @@
 const mongoose = require("mongoose");
 const Parcel = require("../models/Parcel");
 const Hub = require("../models/Hub");
+const Customer = require("../models/User");
+const parcelEvents = require("../events/parcelEvents");
 
 async function bookParcel(req, res, next) {
   try {
@@ -23,6 +25,15 @@ async function bookParcel(req, res, next) {
       });
     }
 
+    const customer = await Customer.findById(req.user.id).select("email");
+
+    if (!customer) {
+      return res.status(404).json({
+        success: false,
+        message: "Customer not found"
+      });
+    }
+
     const charge = Math.round(
       (50 + 20 * weightKg) *
       (serviceType === "express" ? 1.5 : 1)
@@ -39,6 +50,12 @@ async function bookParcel(req, res, next) {
       weightKg,
       serviceType,
       charge
+    });
+
+    parcelEvents.emit("parcel-booked", {
+      trackingId: parcel.trackingId,
+      destinationCity: parcel.destinationCity,
+      email: customer.email
     });
 
     return res.status(201).json({
