@@ -1,16 +1,58 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# SwiftParcel - Courier Booking and Tracking System
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+SwiftParcel is a courier booking and tracking web application developed using React, Node.js, Express.js and MongoDB.
 
-## React Compiler
+## Task 1: Frontend Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Features
+- Customer and agent login interface
+- Role-based navigation
+- Protected routes
+- Parcel booking form
+- Estimated delivery charge calculation
+- My Parcels page
+- Parcel cards with tracking details
+- Parcel status badges
+- Express service tag
+- Cancel button for booked parcels
+- Lazy-loaded Agent Panel
 
-## Expanding the ESLint configuration
+### Technologies
+- React
+- Vite
+- JavaScript
+- React Router
+- CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Task 2: API Consumption, Lazy Loading and Performance
+
+### Features
+- Fetch customer parcels using GET API
+- Cancel parcels using PATCH API
+- Book parcels using POST API
+- JWT token authorization
+- Loading and error handling
+- Automatic logout on unauthorized response
+- Status-based parcel filtering
+- Lazy loading using React.lazy()
+- Suspense fallback
+
+### Performance Comparison
+
+| Configuration | Main JavaScript Bundle | AgentPanel Chunk | Build Time |
+|---|---:|---:|---:|
+| Before Lazy Loading | 265.97 kB | Not generated | 211 ms |
+| After Lazy Loading | 267.70 kB | 0.25 kB | 226 ms |
+
+### Observation
+
+Before lazy loading, the Agent Panel was included in the main JavaScript bundle.
+
+After lazy loading, the Agent Panel was separated into its own JavaScript chunk and can be downloaded when the Agent Panel route is opened.
+
+## Task 3: Backend Development
+
+Backend implementation and API details will be added here.

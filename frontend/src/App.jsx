@@ -30,7 +30,7 @@ function App() {
             <Route
               path="/agent"
               element={
-                <Suspense fallback={<h3>Loading Agent Panel...</h3>}>
+                <Suspense fallback={<div>Loading agent tools…</div>}>
                   <AgentPanel />
                 </Suspense>
               }

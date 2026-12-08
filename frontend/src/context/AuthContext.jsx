@@ -1,5 +1,5 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useCallback } from "react";
 
 const AuthContext = createContext();
 
@@ -8,17 +8,17 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [role, setRole] = useState(null);
 
-  const login = (customerData, userToken, userRole) => {
+  const login = useCallback((customerData, userToken, userRole) => {
     setCustomer(customerData);
     setToken(userToken);
     setRole(userRole);
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     setCustomer(null);
     setToken(null);
     setRole(null);
-  };
+  }, []);
 
   return (
     <AuthContext.Provider
