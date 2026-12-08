@@ -1,0 +1,49 @@
+
+const mongoose = require("mongoose");
+
+function validateParcel(req, res, next) {
+  const { originHubId, destinationCity, weightKg, serviceType } = req.body;
+
+  if (!mongoose.Types.ObjectId.isValid(originHubId)) {
+    return res.status(400).json({
+      success: false,
+      message: "Valid origin hub ID is required"
+    });
+  }
+
+  if (
+    typeof destinationCity !== "string" ||
+    destinationCity.trim() === ""
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Destination city is required"
+    });
+  }
+
+  if (
+    typeof weightKg !== "number" ||
+    !Number.isFinite(weightKg) ||
+    weightKg < 0.1 ||
+    weightKg > 30
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Weight must be between 0.1 and 30 kg"
+    });
+  }
+
+  if (
+    serviceType !== undefined &&
+    !["standard", "express"].includes(serviceType)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Service type must be standard or express"
+    });
+  }
+
+  next();
+}
+
+module.exports = validateParcel;
